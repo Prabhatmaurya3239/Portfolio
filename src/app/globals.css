@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0c0e;
+  --bg-elevated: #121418;
+  --bg-surface: #111317;
+  --text: #f3f1ec;
+  --text-secondary: #a6a6a6;
+  --accent: #d4af37;
+  --accent-soft: rgba(212, 175, 55, 0.12);
+  --border: #303139;
+  --dot-color: #f3f1ec;
+  --dot-opacity: 0.05;
+  --nav-bg: rgba(11, 12, 14, 0.85);
+  --editorial-shadow: 0 4px 30px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-surface: var(--bg-surface);
+  --color-ink: var(--text);
+  --color-muted: var(--text-secondary);
+  --color-gold: var(--accent);
+  --color-line: var(--border);
+  --font-serif: var(--font-crimson-pro), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  border-color: var(--border);
+}
+
+.theme-transition {
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-dot-pattern {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: var(--dot-opacity);
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.editorial-shadow {
+  box-shadow: var(--editorial-shadow);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #0b0c0e;
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
