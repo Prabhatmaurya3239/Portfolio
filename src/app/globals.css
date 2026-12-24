@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  --font-crimson-pro: "Crimson Pro", Georgia, serif;
+  --font-plus-jakarta-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, monospace;
   --bg: #0b0c0e;
   --bg-elevated: #121418;
   --bg-surface: #111317;
