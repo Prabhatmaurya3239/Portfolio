@@ -74,6 +74,11 @@ export interface CertificateItem {
   refCode?: string;
 }
 
+// Toggle these flags back to true whenever personal contact / GitHub / Resume should be visible again.
+export const SHOW_PERSONAL_CONTACT = false;
+export const ENABLE_RESUME_DOWNLOAD = false;
+export const ENABLE_GITHUB_LINKS = false;
+
 export const PROFILE = {
   monogram: "PM",
   name: "Prabhat Maurya",

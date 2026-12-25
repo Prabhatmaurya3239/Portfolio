@@ -14,7 +14,7 @@ import {
   User,
   X,
 } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import { ENABLE_RESUME_DOWNLOAD, PROFILE } from "@/data/portfolio";
 
 const NAV_LINKS = [
   { label: "About", href: "#about", icon: User },
@@ -77,18 +77,31 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right: Resume Button + Mobile Toggle */}
+        {/* Right: Resume Button (temporarily disabled) + Mobile Toggle */}
         <div className="flex shrink-0 items-center gap-3">
-          <a
-            href={PROFILE.resumeUrl}
-            download="Prabhat_Maurya_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-2 border border-[var(--text)] bg-[var(--text)] px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--bg)] transition-colors duration-300 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#0B0C0E] sm:inline-flex"
-          >
-            <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
-            Resume
-          </a>
+          {ENABLE_RESUME_DOWNLOAD ? (
+            <a
+              href={PROFILE.resumeUrl}
+              download="Prabhat_Maurya_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-2 border border-[var(--text)] bg-[var(--text)] px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--bg)] transition-colors duration-300 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#0B0C0E] sm:inline-flex"
+            >
+              <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
+              Resume
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title="Resume download temporarily disabled"
+              className="hidden cursor-not-allowed items-center gap-2 border border-[var(--border)] bg-transparent px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--text-secondary)] opacity-50 sm:inline-flex"
+            >
+              <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
+              Resume
+            </button>
+          )}
 
           <button
             type="button"
@@ -123,17 +136,29 @@ export default function Navbar() {
                 </a>
               );
             })}
-            <a
-              href={PROFILE.resumeUrl}
-              download="Prabhat_Maurya_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-              className="mt-4 inline-flex items-center justify-center gap-2 border border-[var(--text)] bg-[var(--text)] px-4 py-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--bg)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#0B0C0E]"
-            >
-              <Download className="h-3.5 w-3.5" />
-              Download Resume
-            </a>
+            {ENABLE_RESUME_DOWNLOAD ? (
+              <a
+                href={PROFILE.resumeUrl}
+                download="Prabhat_Maurya_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="mt-4 inline-flex items-center justify-center gap-2 border border-[var(--text)] bg-[var(--text)] px-4 py-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--bg)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#0B0C0E]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download Resume
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="mt-4 inline-flex cursor-not-allowed items-center justify-center gap-2 border border-[var(--border)] px-4 py-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--text-secondary)] opacity-50"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Resume Disabled
+              </button>
+            )}
           </div>
         </div>
       )}

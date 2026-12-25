@@ -10,7 +10,7 @@ import {
   Github,
   X,
 } from "lucide-react";
-import type { ProjectItem } from "@/data/portfolio";
+import { ENABLE_GITHUB_LINKS, type ProjectItem } from "@/data/portfolio";
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -258,7 +258,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             Status: <span className="text-[var(--accent)]">{project.statusBadge}</span>
           </span>
           <div className="flex flex-wrap items-center gap-3">
-            {project.githubUrl && (
+            {ENABLE_GITHUB_LINKS && project.githubUrl ? (
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -268,7 +268,17 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <Github className="h-3.5 w-3.5" />
                 Source Code
               </a>
-            )}
+            ) : project.githubUrl ? (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="inline-flex cursor-not-allowed items-center gap-2 border border-[var(--border)] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-secondary)] opacity-50"
+              >
+                <Github className="h-3.5 w-3.5" />
+                Source Link Disabled
+              </button>
+            ) : null}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}

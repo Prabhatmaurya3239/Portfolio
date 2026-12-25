@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, Clock, Github, Images, Layers, Play } from "lucide-react";
 import {
   ARCHIVE_PROJECTS,
+  ENABLE_GITHUB_LINKS,
   PROFILE,
   PROJECTS,
   type ProjectCategory,
@@ -138,7 +139,7 @@ export default function ProjectsSection() {
                         <Images className="h-3.5 w-3.5" />
                       </button>
                     )}
-                    {project.githubUrl && (
+                    {ENABLE_GITHUB_LINKS && project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
@@ -211,7 +212,7 @@ export default function ProjectsSection() {
           ))}
         </div>
 
-        {/* Additional GitHub Archive Row */}
+        {/* Additional Archive Row */}
         <div className="mt-24 border-t border-[var(--border)] pt-12">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -219,45 +220,68 @@ export default function ProjectsSection() {
                 Additional Builds
               </p>
               <h3 className="mt-1 font-serif text-2xl font-light text-[var(--text)] sm:text-3xl">
-                More from the GitHub Archive
+                {ENABLE_GITHUB_LINKS
+                  ? "More from the GitHub Archive"
+                  : "More Project Highlights"}
               </h3>
             </div>
-            <a
-              href={PROFILE.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
-            >
-              All Repositories
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            {ENABLE_GITHUB_LINKS && (
+              <a
+                href={PROFILE.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
+              >
+                All Repositories
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
           </div>
 
           <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2">
-            {ARCHIVE_PROJECTS.map((item) => (
-              <a
-                key={item.title}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col justify-between bg-[var(--bg)] p-8 transition-colors duration-300 hover:bg-[var(--bg-surface)]"
-              >
-                <div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[var(--accent)]">
-                    {item.category}
-                  </p>
-                  <div className="mt-2 flex items-center justify-between gap-4">
-                    <h4 className="font-serif text-2xl font-normal text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
+            {ARCHIVE_PROJECTS.map((item) =>
+              ENABLE_GITHUB_LINKS ? (
+                <a
+                  key={item.title}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between bg-[var(--bg)] p-8 transition-colors duration-300 hover:bg-[var(--bg-surface)]"
+                >
+                  <div>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[var(--accent)]">
+                      {item.category}
+                    </p>
+                    <div className="mt-2 flex items-center justify-between gap-4">
+                      <h4 className="font-serif text-2xl font-normal text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
+                        {item.title}
+                      </h4>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]" />
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {item.description}
+                    </p>
+                  </div>
+                </a>
+              ) : (
+                <div
+                  key={item.title}
+                  className="flex flex-col justify-between bg-[var(--bg)] p-8"
+                >
+                  <div>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[var(--accent)]">
+                      {item.category}
+                    </p>
+                    <h4 className="mt-2 font-serif text-2xl font-normal text-[var(--text)]">
                       {item.title}
                     </h4>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]" />
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {item.description}
+                    </p>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {item.description}
-                  </p>
                 </div>
-              </a>
-            ))}
+              )
+            )}
           </div>
         </div>
       </div>

@@ -13,7 +13,12 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import {
+  ENABLE_GITHUB_LINKS,
+  ENABLE_RESUME_DOWNLOAD,
+  PROFILE,
+  SHOW_PERSONAL_CONTACT,
+} from "@/data/portfolio";
 
 export default function ContactFooter() {
   const [copied, setCopied] = useState(false);
@@ -45,7 +50,7 @@ export default function ContactFooter() {
               <span className="h-px w-8 bg-[#D4AF37]" />
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.26em] text-[#D4AF37]">
                 <Mail className="h-3 w-3" strokeWidth={1.8} />
-                Initiate Conversation
+                Collaboration
               </span>
             </div>
 
@@ -57,45 +62,56 @@ export default function ContactFooter() {
               .
             </h2>
 
-            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <a
-                href={PROFILE.social.email}
-                className="inline-flex items-center justify-center gap-2 break-all border border-[#D4AF37] bg-[#D4AF37] px-5 py-3.5 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0B0C0E] transition-opacity hover:opacity-90 sm:px-6 sm:tracking-[0.2em]"
-              >
-                <Mail className="h-3.5 w-3.5 shrink-0" />
-                {PROFILE.email}
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-              </a>
+            {SHOW_PERSONAL_CONTACT ? (
+              <>
+                <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                  <a
+                    href={PROFILE.social.email}
+                    className="inline-flex items-center justify-center gap-2 break-all border border-[#D4AF37] bg-[#D4AF37] px-5 py-3.5 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0B0C0E] transition-opacity hover:opacity-90 sm:px-6 sm:tracking-[0.2em]"
+                  >
+                    <Mail className="h-3.5 w-3.5 shrink-0" />
+                    {PROFILE.email}
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                  </a>
 
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[#303139] px-5 py-3.5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#A6A6A6] transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-[#D4AF37]" />
-                    Copied
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    Copy Email
-                  </>
-                )}
-              </button>
-            </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[#303139] px-5 py-3.5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#A6A6A6] transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#D4AF37]" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy Email
+                      </>
+                    )}
+                  </button>
+                </div>
 
-            <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6A6A6]">
-              <span className="inline-flex items-center gap-1.5">
-                <Phone className="h-3 w-3 text-[#D4AF37]" />
-                {PROFILE.phone}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3 w-3 text-[#D4AF37]" />
-                {PROFILE.location}
-              </span>
-            </p>
+                <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6A6A6]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Phone className="h-3 w-3 text-[#D4AF37]" />
+                    {PROFILE.phone}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="h-3 w-3 text-[#D4AF37]" />
+                    {PROFILE.location}
+                  </span>
+                </p>
+              </>
+            ) : (
+              <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6A6A6]">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3 w-3 text-[#D4AF37]" />
+                  {PROFILE.location}
+                </span>
+              </p>
+            )}
 
             {/* Freelance Availability Card */}
             <div className="mt-10 max-w-xl border border-[#303139] bg-[#121418] p-5">
@@ -114,49 +130,71 @@ export default function ContactFooter() {
             </div>
           </div>
 
-          {/* Right: Two-column link list for Social & Navigation */}
+          {/* Right: Two-column link list */}
           <div className="grid grid-cols-2 gap-10 lg:col-span-5 lg:justify-self-end lg:pt-10">
             <div>
               <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.26em] text-[#D4AF37]">
-                Social
+                Resources
               </p>
               <ul className="space-y-3.5">
                 <li>
-                  <a
-                    href={PROFILE.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 text-sm text-[#A6A6A6] transition-colors hover:text-[#F3F1EC]"
-                  >
-                    <Github className="h-3.5 w-3.5 text-[#D4AF37]" />
-                    GitHub
-                    <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D4AF37]" />
-                  </a>
+                  {ENABLE_GITHUB_LINKS ? (
+                    <a
+                      href={PROFILE.social.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 text-sm text-[#A6A6A6] transition-colors hover:text-[#F3F1EC]"
+                    >
+                      <Github className="h-3.5 w-3.5 text-[#D4AF37]" />
+                      GitHub
+                      <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D4AF37]" />
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      className="inline-flex cursor-not-allowed items-center gap-2 text-sm text-[#66615A]"
+                    >
+                      <Github className="h-3.5 w-3.5 opacity-50" />
+                      GitHub (Disabled)
+                    </span>
+                  )}
                 </li>
+                {SHOW_PERSONAL_CONTACT && (
+                  <li>
+                    <a
+                      href={PROFILE.social.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 text-sm text-[#A6A6A6] transition-colors hover:text-[#F3F1EC]"
+                    >
+                      <Linkedin className="h-3.5 w-3.5 text-[#D4AF37]" />
+                      LinkedIn
+                      <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D4AF37]" />
+                    </a>
+                  </li>
+                )}
                 <li>
-                  <a
-                    href={PROFILE.social.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 text-sm text-[#A6A6A6] transition-colors hover:text-[#F3F1EC]"
-                  >
-                    <Linkedin className="h-3.5 w-3.5 text-[#D4AF37]" />
-                    LinkedIn
-                    <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D4AF37]" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={PROFILE.resumeUrl}
-                    download="Prabhat_Maurya_Resume.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 text-sm text-[#A6A6A6] transition-colors hover:text-[#F3F1EC]"
-                  >
-                    <Download className="h-3.5 w-3.5 text-[#D4AF37]" />
-                    Download Resume
-                    <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D4AF37]" />
-                  </a>
+                  {ENABLE_RESUME_DOWNLOAD ? (
+                    <a
+                      href={PROFILE.resumeUrl}
+                      download="Prabhat_Maurya_Resume.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 text-sm text-[#A6A6A6] transition-colors hover:text-[#F3F1EC]"
+                    >
+                      <Download className="h-3.5 w-3.5 text-[#D4AF37]" />
+                      Download Resume
+                      <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D4AF37]" />
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      className="inline-flex cursor-not-allowed items-center gap-2 text-sm text-[#66615A]"
+                    >
+                      <Download className="h-3.5 w-3.5 opacity-50" />
+                      Resume (Disabled)
+                    </span>
+                  )}
                 </li>
               </ul>
             </div>
