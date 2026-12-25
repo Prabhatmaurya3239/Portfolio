@@ -6,6 +6,8 @@ import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
 import CertificatesSection from "@/components/CertificatesSection";
 import ContactFooter from "@/components/ContactFooter";
+import ScrollReveal from "@/components/ScrollReveal";
+import PortfolioMascot from "@/components/PortfolioMascot";
 
 export default function HomePage() {
   return (
@@ -13,13 +15,24 @@ export default function HomePage() {
       <Navbar />
       <main>
         <Hero />
-        <AboutExperienceSection />
-        <ResearchSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <CertificatesSection />
+        <ScrollReveal>
+          <AboutExperienceSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <ResearchSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <ProjectsSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <SkillsSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <CertificatesSection />
+        </ScrollReveal>
       </main>
       <ContactFooter />
+      <PortfolioMascot />
     </div>
   );
 }

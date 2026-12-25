@@ -25,7 +25,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left 8 Columns */}
           <div className="min-w-0 lg:col-span-8">
-            <div className="mb-6 flex flex-wrap items-center gap-3 sm:mb-8 sm:gap-4">
+            <div className="animate-fade-up mb-6 flex flex-wrap items-center gap-3 sm:mb-8 sm:gap-4">
               <span className="h-px w-8 bg-[var(--accent)] sm:w-10" aria-hidden="true" />
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent)]">
                 <MapPin className="h-3 w-3 shrink-0" strokeWidth={1.8} />
@@ -33,7 +33,7 @@ export default function Hero() {
               </span>
             </div>
 
-            <h1 className="font-serif text-[2.6rem] font-light leading-[1.04] tracking-[-0.02em] text-[var(--text)] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6.2rem]">
+            <h1 className="animate-fade-up delay-100 font-serif text-[2.6rem] font-light leading-[1.04] tracking-[-0.02em] text-[var(--text)] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6.2rem]">
               Engineering{" "}
               <em className="font-serif italic font-light text-[var(--accent)]">
                 intelligent
@@ -45,13 +45,13 @@ export default function Hero() {
               software.
             </h1>
 
-            <p className="mt-6 max-w-[24rem] text-[15px] leading-relaxed text-[var(--text-secondary)] sm:mt-8">
+            <p className="animate-fade-up delay-200 mt-6 max-w-[24rem] text-[15px] leading-relaxed text-[var(--text-secondary)] sm:mt-8">
               Python/Django backend architect, Next.js &amp; mobile full-stack
               builder, applied AI researcher, and security-minded engineer
               shipping public production platforms and personal builds.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <div className="animate-fade-up delay-300 mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <a
                 href="#projects"
                 className="group inline-flex items-center justify-center gap-2.5 border border-[var(--text)] bg-[var(--text)] px-6 py-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--bg)] transition-colors duration-300 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#0B0C0E]"
@@ -81,8 +81,8 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right 4 Columns: Decorative code-snippet window with L-shaped gold bracket */}
-          <div className="flex justify-center px-4 sm:px-0 lg:col-span-4 lg:justify-end">
+          {/* Right 4 Columns: Decorative code-snippet window */}
+          <div className="animate-fade-up delay-400 flex flex-col items-center px-4 sm:px-0 lg:col-span-4 lg:items-end">
             <div className="relative w-full max-w-[19rem] sm:max-w-[20rem]">
               {/* L-shaped gold accent bracket bottom-left */}
               <div
