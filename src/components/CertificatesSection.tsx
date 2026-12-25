@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { Award, BadgeCheck, Maximize2, Trophy, X } from "lucide-react";
 import {
@@ -14,6 +15,11 @@ export default function CertificatesSection() {
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(
     null
   );
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!selectedCert) return;
@@ -158,55 +164,58 @@ export default function CertificatesSection() {
         </div>
       </div>
 
-      {/* Certificate Lightbox */}
-      {selectedCert && (
-        <div
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-8"
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedCert.title}
-          onClick={() => setSelectedCert(null)}
-        >
+      {/* Certificate Lightbox via Portal so it always centers on viewport */}
+      {selectedCert &&
+        mounted &&
+        createPortal(
           <div
-            className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden border border-[#303139] bg-[#0B0C0E]"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedCert.title}
+            onClick={() => setSelectedCert(null)}
           >
-            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#303139] px-5 py-4 sm:px-6">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#D4AF37]">
-                  {selectedCert.date}
-                  {selectedCert.refCode ? ` · ${selectedCert.refCode}` : ""}
+            <div
+              className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden border border-[#303139] bg-[#0B0C0E]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#303139] px-5 py-4 sm:px-6">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#D4AF37]">
+                    {selectedCert.date}
+                    {selectedCert.refCode ? ` · ${selectedCert.refCode}` : ""}
+                  </p>
+                  <h4 className="font-serif text-xl text-[#F3F1EC] sm:text-2xl">
+                    {selectedCert.title}
+                  </h4>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(null)}
+                  aria-label="Close certificate preview"
+                  className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-[#D4AF37]/60 bg-[#121418] text-[#F3F1EC] transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0C0E]"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <div className="overflow-y-auto p-4 sm:p-6">
+                <div className="relative aspect-[4/3] max-h-[65vh] w-full bg-[#111317]">
+                  <Image
+                    src={selectedCert.imageSrc}
+                    alt={selectedCert.title}
+                    fill
+                    className="object-contain"
+                    sizes="(max-width: 1024px) 100vw, 900px"
+                  />
+                </div>
+                <p className="mt-4 text-xs text-[#A6A6A6]">
+                  {selectedCert.detail}
                 </p>
-                <h4 className="font-serif text-xl text-[#F3F1EC] sm:text-2xl">
-                  {selectedCert.title}
-                </h4>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedCert(null)}
-                aria-label="Close certificate preview"
-                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-[#D4AF37]/60 bg-[#121418] text-[#F3F1EC] transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B0C0E]"
-              >
-                <X className="h-5 w-5" />
-              </button>
             </div>
-            <div className="overflow-y-auto p-4 sm:p-6">
-              <div className="relative aspect-[4/3] max-h-[65vh] w-full bg-[#111317]">
-                <Image
-                  src={selectedCert.imageSrc}
-                  alt={selectedCert.title}
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 1024px) 100vw, 900px"
-                />
-              </div>
-              <p className="mt-4 text-xs text-[#A6A6A6]">
-                {selectedCert.detail}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
